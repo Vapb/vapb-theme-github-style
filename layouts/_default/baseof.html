@@ -3,10 +3,10 @@
 {{ partial "head.html" . }}
 
 <body>
-  {{ partial "header" . }}
+  {{ partial "topbar.html" . }}
   {{ partial "search.html" .}}
   {{ block "content" . }}{{ end }}
-  {{ partial "footer.html" . }}
+  {{ partial "page-footer.html" . }}
 </body>
 
 {{ partial "script.html" . }}

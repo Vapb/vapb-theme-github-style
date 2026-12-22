@@ -1,5 +1,5 @@
 (() => {
-  fetch('/index.json')
+  fetch(new URL('../index.json', document.currentScript.src))
   .then(response => response.json())
   .then(data => {
     const fuse = new Fuse(data, {

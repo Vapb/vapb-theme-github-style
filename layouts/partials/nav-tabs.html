@@ -1,0 +1,18 @@
+{{/* Tabs after "Overview": the site's main menu, or just the main section if there is none. */}}
+{{ $page := . }}
+{{ $main := site.GetPage (index site.Params.mainSections 0) }}
+{{ $count := len (where site.RegularPages "Section" "in" site.Params.mainSections) }}
+{{ $tabs := slice }}
+{{ range site.Menus.main }}
+  {{ $tabs = $tabs | append (dict "name" .Name "url" (.URL | relLangURL)) }}
+{{ end }}
+{{ if not $tabs }}
+  {{ with $main }}{{ $tabs = slice (dict "name" .Title "url" .RelPermalink) }}{{ end }}
+{{ end }}
+{{ range $tabs }}
+  {{ $url := strings.TrimSuffix "/" .url }}
+  <a class="UnderlineNav-item {{ if hasPrefix $page.RelPermalink (print $url "/") }}selected{{ end }}" href="{{ $url }}/">
+    {{ .name }}
+    {{ if and $main (eq (print $url "/") $main.RelPermalink) }}<span class="Counter">{{ $count }}</span>{{ end }}
+  </a>
+{{ end }}

@@ -1,0 +1,29 @@
+/* Variables and base classes that standalone layouts rely on, mapped to the GitHub palette. */
+body.custom-page {
+  --color-bg-secondary: var(--color-canvas-subtle);
+  --color-border: var(--color-border-primary);
+  --color-text-muted: var(--color-text-tertiary);
+  --color-text-dark: #1b1f23;
+  --color-accent-primary: #f78166;
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-xl: 999px;
+  --font-reading: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.custom-page-content {
+  max-width: 80rem;
+  width: 85%;
+  margin: var(--spacing-lg) auto var(--spacing-xl);
+}
+
+.page-header {
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--color-border);
+}

@@ -1,0 +1,8 @@
+/* Styles for the columns, hint and task-list shortcodes. */
+.book-columns { display: flex; flex-wrap: wrap; }
+.book-columns > div { flex: 1; min-width: 10rem; margin: 16px 0; padding: 0 16px; }
+.book-columns > div > h2 { text-align: center; }
+.book-hint { margin: 16px 0; padding: 12px 16px; border-radius: 6px; border-left: 4px solid #58a6ff; background: var(--color-canvas-subtle); }
+.book-hint.warning { border-left-color: #d29922; }
+.book-hint.danger { border-left-color: #f85149; }
+.task-list + ul { list-style-type: none; }
